@@ -91,7 +91,13 @@ ${bare ? '' : footer}
 `;
 }
 
+// index.html now also carries a hand-maintained React hero/how-it-works
+// island (compiled separately by `vite build`, see vite.config.ts) and is
+// never regenerated here — its meta is still read below so the homepage
+// keeps its place in the sitemap. Every other page is still plain static
+// output, written to the project root as before.
 const dir = join(root, 'src', 'pages');
+const outDir = root;
 const pages = [];
 for (const f of readdirSync(dir).filter(n => n.endsWith('.html'))) {
   let src = readFileSync(join(dir, f), 'utf8');
@@ -100,13 +106,14 @@ for (const f of readdirSync(dir).filter(n => n.endsWith('.html'))) {
   const meta = JSON.parse(m[1]);
   src = src.slice(m[0].length);
   if (/—|–/.test(src + JSON.stringify(meta))) throw new Error(f + ': contains an em or en dash');
-  const out = f === '404.html' ? '404.html' : f;
-  writeFileSync(join(root, out), layout(meta, src));
   pages.push(meta);
+  if (f === 'index.html') { console.log('skipped index.html (hand-maintained Vite entry)'); continue; }
+  const out = f === '404.html' ? '404.html' : f;
+  writeFileSync(join(outDir, out), layout(meta, src));
   console.log('built', out);
 }
 
 // sitemap from indexable pages
 const urls = pages.filter(p => !(p.robots || '').includes('noindex')).map(p => `  <url><loc>${SITE}${p.path}</loc></url>`).join('\n');
-writeFileSync(join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
+writeFileSync(join(outDir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
 console.log('built sitemap.xml');
