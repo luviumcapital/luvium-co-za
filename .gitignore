@@ -1,5 +1,8 @@
 deploy.log
 .vercel
 .env.local
-
-deploy.log
+node_modules
+dist
+css/hero-island.css
+js/hero-island.js
+package-lock.json
