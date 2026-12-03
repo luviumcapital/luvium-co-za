@@ -1,0 +1,44 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/*
+ * Brand tokens are intentionally NOT redefined here. --bg, --surface,
+ * --surface-2, --text, --muted, --accent, --accent-ink, --accent-text,
+ * --line, --line-strong, --head and --body are declared once in
+ * /css/site.css (including the light-mode and [data-theme] overrides) and
+ * cascade to :root for the whole page, hero included. Pointing Tailwind's
+ * theme tokens at those same custom properties keeps this component in
+ * exact lock-step with the rest of the site and with the theme toggle,
+ * with nothing to keep in sync by hand.
+ */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-text: var(--accent-text);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --font-head: var(--head);
+  --font-body: var(--body);
+}
+
+@keyframes fade-slide-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-slide-in-1 { animation: fade-slide-in .6s cubic-bezier(.2,.7,.2,1) both; }
+.animate-fade-slide-in-2 { animation: fade-slide-in .6s cubic-bezier(.2,.7,.2,1) .08s both; }
+.animate-fade-slide-in-3 { animation: fade-slide-in .6s cubic-bezier(.2,.7,.2,1) .16s both; }
+.animate-fade-slide-in-4 { animation: fade-slide-in .6s cubic-bezier(.2,.7,.2,1) .24s both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-slide-in-1,
+  .animate-fade-slide-in-2,
+  .animate-fade-slide-in-3,
+  .animate-fade-slide-in-4 { animation: none; }
+}
