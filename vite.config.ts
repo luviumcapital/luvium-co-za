@@ -6,7 +6,7 @@ import { fileURLToPath, URL } from 'node:url';
 // The site is still a plain static site (every .html file lives at its own
 // root-relative path, served as-is). This build step only compiles the
 // React hero/how-it-works island into one fixed-name JS+CSS pair, written
-// straight into the existing js/ and css/ folders - nothing else moves and
+// straight into the existing js/ and css/ folders — nothing else moves and
 // nothing else gets a build step.
 export default defineConfig({
   plugins: [react(), tailwindcss()],
