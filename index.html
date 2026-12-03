@@ -20,6 +20,7 @@
 <link rel="preload" href="/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/js/boot.js"></script>
 <link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/hero-island.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Luvium CAPITAL","legalName":"Luvium Holdings (Pty) Ltd","url":"https://luvium.co.za/","slogan":"Dealers Seamless Liquidity","email":"admin@luviumcapital.com","address":{"@type":"PostalAddress","streetAddress":"456 Cypress, Cnr Vale and Cypress Avenue","addressLocality":"Bryanston","postalCode":"2021","addressCountry":"ZA"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is floor plan financing?","acceptedAnswer":{"@type":"Answer","text":"It is a revolving line of credit that allows dealerships to purchase inventory (vehicles). The credit line is secured by the inventory itself, freeing up your operational cash flow."}},{"@type":"Question","name":"How do I qualify for a credit line?","acceptedAnswer":{"@type":"Answer","text":"We look at your dealership's sales history, inventory turnover, and market location. Our AI-driven onboarding process minimizes paperwork and speeds up approval."}},{"@type":"Question","name":"Which regions do you cover?","acceptedAnswer":{"@type":"Answer","text":"While we operate across South Africa, our primary mission is to support dealerships in rural and underserved areas that are often neglected by major metropolitan banks."}},{"@type":"Question","name":"Is there a minimum turnover requirement?","acceptedAnswer":{"@type":"Answer","text":"We assess each dealer individually. Our goal is to empower growth, so we consider your potential and local market dynamics alongside historical data."}}]}</script>
 </head>
@@ -49,6 +50,8 @@
   </div>
 </header>
 <main id="main">
+<div id="hero-root"></div>
+<noscript>
 <section class="hero" id="home">
   <div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="wrap">
@@ -61,6 +64,23 @@
     </div>
   </div>
 </section>
+</noscript>
+
+<div id="how-it-works-root"></div>
+<noscript>
+<section class="sec" aria-labelledby="how-it-works-h">
+  <div class="wrap">
+    <p class="eyebrow">The process</p>
+    <h2 class="title" id="how-it-works-h">How Luvium Floor Plan Works</h2>
+    <ol class="why-list">
+      <li class="why-item"><div><h4>1. Apply</h4><p>Our AI-driven onboarding process minimizes paperwork and speeds up approval.</p></div></li>
+      <li class="why-item"><div><h4>2. Get Assessed</h4><p>We look at your dealership's sales history, inventory turnover, and market location.</p></div></li>
+      <li class="why-item"><div><h4>3. Get Funded</h4><p>A revolving credit line secured by your own inventory, approved in days.</p></div></li>
+      <li class="why-item"><div><h4>4. Track &amp; Repay</h4><p>Real-time inventory tracking and automated liquidity management.</p></div></li>
+    </ol>
+  </div>
+</section>
+</noscript>
 
 <section class="est sec" id="calculator" aria-labelledby="est-h">
   <div class="wrap est-grid">
@@ -193,5 +213,6 @@
   </div>
 </footer>
 <script src="/js/site.js" defer></script>
+<script type="module" src="/js/hero-island.js"></script>
 </body>
 </html>
