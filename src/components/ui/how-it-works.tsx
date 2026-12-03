@@ -27,7 +27,7 @@ const steps: Step[] = [
   {
     icon: "sliders-horizontal",
     title: "Get Assessed",
-    body: "We look at your dealership's sales history, inventory turnover, and market location - assessed individually, not against a rigid checklist.",
+    body: "We look at your dealership's sales history, inventory turnover, and market location — assessed individually, not against a rigid checklist.",
   },
   {
     icon: "lightning",
