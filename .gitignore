@@ -3,6 +3,7 @@ deploy.log
 .env.local
 node_modules
 dist
+node_modules/
 css/hero-island.css
 js/hero-island.js
 package-lock.json
